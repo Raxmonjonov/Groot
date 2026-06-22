@@ -10,6 +10,7 @@ urlpatterns = [
     path("api/blog/", include("blog.urls")),
     path("api/qrcodes/", include("qrcodes.urls")),
     path("api/notifications/", include("notifications.urls")),
+    path("api/messages/", include("messaging.urls")),
 ]
 
 if settings.DEBUG and not settings.USE_S3:

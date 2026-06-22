@@ -13,6 +13,8 @@ import QRGenerator from "./pages/QRGenerator";
 import Profile from "./pages/Profile";
 import ProfileEdit from "./pages/ProfileEdit";
 import Notifications from "./pages/Notifications";
+import Messages from "./pages/Messages";
+import MessageThread from "./pages/MessageThread";
 
 export default function App() {
   useEffect(() => {
@@ -77,6 +79,22 @@ export default function App() {
           element={
             <ProtectedRoute>
               <Notifications />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/messages"
+          element={
+            <ProtectedRoute>
+              <Messages />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/messages/:username"
+          element={
+            <ProtectedRoute>
+              <MessageThread />
             </ProtectedRoute>
           }
         />

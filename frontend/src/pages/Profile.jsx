@@ -70,17 +70,25 @@ export default function Profile() {
           </Link>
         )}
         {!isOwnProfile && user && (
-          <button
-            onClick={toggleFollow}
-            disabled={followLoading}
-            className={
-              profile.is_following
-                ? "rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
-                : "rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-            }
-          >
-            {profile.is_following ? "Kuzatishni bekor qilish" : "Kuzatish"}
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={toggleFollow}
+              disabled={followLoading}
+              className={
+                profile.is_following
+                  ? "rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                  : "rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
+              }
+            >
+              {profile.is_following ? "Kuzatishni bekor qilish" : "Kuzatish"}
+            </button>
+            <Link
+              to={`/messages/${profile.username}`}
+              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+            >
+              Xabar yuborish
+            </Link>
+          </div>
         )}
       </div>
 

@@ -9,6 +9,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadMessages, setUnreadMessages] = useState(0);
   const [isDark, setIsDark] = useState(() => localStorage.getItem("groot_theme") === "dark");
 
   useEffect(() => {
@@ -18,6 +19,12 @@ export default function Navbar() {
       .then(({ data }) => {
         const results = data.results ?? data;
         setUnreadCount(results.filter((n) => !n.is_read).length);
+      })
+      .catch(() => {});
+    apiClient
+      .get("/messages/threads/")
+      .then(({ data }) => {
+        setUnreadMessages(data.reduce((sum, t) => sum + t.unread_count, 0));
       })
       .catch(() => {});
   }, [user]);
@@ -57,6 +64,9 @@ export default function Navbar() {
               </Link>
               <Link to="/notifications" className={navLinkClass}>
                 Bildirishnomalar{unreadCount > 0 ? ` (${unreadCount})` : ""}
+              </Link>
+              <Link to="/messages" className={navLinkClass}>
+                Xabarlar{unreadMessages > 0 ? ` (${unreadMessages})` : ""}
               </Link>
               <Link to={`/profile/${user.username}`} className={navLinkClass}>
                 {user.username}

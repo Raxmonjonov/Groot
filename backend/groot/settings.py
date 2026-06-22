@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "blog",
     "qrcodes",
     "notifications",
+    "messaging",
 ]
 
 MIDDLEWARE = [
