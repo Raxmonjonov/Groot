@@ -1,9 +1,11 @@
 import { useState } from "react";
 import apiClient from "../api/client";
+import CommentSection from "./CommentSection";
 
 export default function PostCard({ post }) {
   const [likeCount, setLikeCount] = useState(post.like_count);
   const [isLiked, setIsLiked] = useState(post.is_liked);
+  const [showComments, setShowComments] = useState(false);
 
   async function toggleLike() {
     try {
@@ -33,10 +35,16 @@ export default function PostCard({ post }) {
         </div>
         <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
           <span>@{post.owner.username}</span>
-          <button onClick={toggleLike} className={isLiked ? "text-pink-600" : "text-gray-400"}>
-            ♥ {likeCount}
-          </button>
+          <div className="flex items-center gap-3">
+            <button onClick={() => setShowComments((v) => !v)} className="text-gray-400 hover:text-purple-600">
+              Izohlar
+            </button>
+            <button onClick={toggleLike} className={isLiked ? "text-pink-600" : "text-gray-400"}>
+              ♥ {likeCount}
+            </button>
+          </div>
         </div>
+        {showComments && <CommentSection endpoint={`/posts/${post.id}/comments/`} />}
       </div>
     </div>
   );

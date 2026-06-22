@@ -1,5 +1,6 @@
 from django.contrib import admin
 
-from .models import Hashtag
+from .models import Comment, Hashtag
 
 admin.site.register(Hashtag)
+admin.site.register(Comment)

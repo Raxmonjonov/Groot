@@ -2,6 +2,8 @@ from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from core.views import CommentableMixin
+
 from .models import Post
 from .serializers import PostSerializer
 
@@ -16,17 +18,24 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
         return owner_id == request.user.id
 
 
-class PostViewSet(viewsets.ModelViewSet):
+class PostViewSet(CommentableMixin, viewsets.ModelViewSet):
     queryset = Post.objects.select_related("owner").prefetch_related("hashtags", "likes")
     serializer_class = PostSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly, IsOwnerOrReadOnly]
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        username = self.request.query_params.get("username")
+        params = self.request.query_params
+        username = params.get("username")
         if username:
             queryset = queryset.filter(owner__username=username)
-        return queryset
+        search = params.get("search")
+        if search:
+            queryset = queryset.filter(caption__icontains=search)
+        hashtag = params.get("hashtag")
+        if hashtag:
+            queryset = queryset.filter(hashtags__name__iexact=hashtag.lstrip("#").lower())
+        return queryset.distinct()
 
     def get_serializer_context(self):
         return {"request": self.request}

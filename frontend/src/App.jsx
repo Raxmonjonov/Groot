@@ -10,6 +10,7 @@ import BlogDetail from "./pages/BlogDetail";
 import BlogEditor from "./pages/BlogEditor";
 import QRGenerator from "./pages/QRGenerator";
 import Profile from "./pages/Profile";
+import ProfileEdit from "./pages/ProfileEdit";
 
 export default function App() {
   return (
@@ -42,6 +43,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <QRGenerator />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile/edit"
+          element={
+            <ProtectedRoute>
+              <ProfileEdit />
             </ProtectedRoute>
           }
         />

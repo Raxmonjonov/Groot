@@ -1,19 +1,39 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../api/client";
+import SearchBar from "../components/SearchBar";
 import { useAuth } from "../context/AuthContext";
 
 export default function BlogList() {
   const { user } = useAuth();
   const [posts, setPosts] = useState([]);
+  const [nextUrl, setNextUrl] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [params, setParams] = useState({});
 
   useEffect(() => {
+    setLoading(true);
     apiClient
-      .get("/blog/")
-      .then(({ data }) => setPosts(data.results ?? data))
+      .get("/blog/", { params })
+      .then(({ data }) => {
+        setPosts(data.results ?? data);
+        setNextUrl(data.next ?? null);
+      })
       .finally(() => setLoading(false));
-  }, []);
+  }, [params]);
+
+  async function loadMore() {
+    if (!nextUrl) return;
+    setLoadingMore(true);
+    try {
+      const { data } = await apiClient.get(nextUrl);
+      setPosts((prev) => [...prev, ...data.results]);
+      setNextUrl(data.next ?? null);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
@@ -25,6 +45,8 @@ export default function BlogList() {
           </Link>
         )}
       </div>
+
+      <SearchBar onSearch={setParams} placeholder="Sarlavha yoki matn bo'yicha qidirish..." />
 
       {loading && <p className="text-gray-500">Yuklanmoqda...</p>}
       {!loading && !posts.length && <p className="text-gray-500">Hozircha blog postlari yo'q.</p>}
@@ -41,6 +63,18 @@ export default function BlogList() {
           </Link>
         ))}
       </div>
+
+      {nextUrl && (
+        <div className="mt-4 text-center">
+          <button
+            onClick={loadMore}
+            disabled={loadingMore}
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+          >
+            {loadingMore ? "Yuklanmoqda..." : "Ko'proq yuklash"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

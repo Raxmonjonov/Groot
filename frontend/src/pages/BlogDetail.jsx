@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import apiClient from "../api/client";
+import CommentSection from "../components/CommentSection";
 
 export default function BlogDetail() {
   const { slug } = useParams();
@@ -32,6 +33,8 @@ export default function BlogDetail() {
           </span>
         ))}
       </div>
+      <h2 className="mt-8 text-lg font-semibold text-gray-900">Izohlar</h2>
+      <CommentSection endpoint={`/blog/${slug}/comments/`} />
     </article>
   );
 }

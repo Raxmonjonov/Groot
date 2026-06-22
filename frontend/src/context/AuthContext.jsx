@@ -52,7 +52,15 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  const value = { user, loading, login, register, loginWithGoogle, logout };
+  async function updateUser(formData) {
+    const { data } = await apiClient.patch("/auth/me/", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    setUser(data);
+    return data;
+  }
+
+  const value = { user, loading, login, register, loginWithGoogle, logout, updateUser };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
