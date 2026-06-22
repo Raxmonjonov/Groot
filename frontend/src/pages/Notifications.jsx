@@ -6,6 +6,7 @@ const VERB_TEXT = {
   comment: "postingizga izoh qoldirdi",
   follow: "sizni kuzatishni boshladi",
   repost: "postingizni repost qildi",
+  message: "sizga xabar yubordi",
 };
 
 export default function Notifications() {
@@ -35,9 +36,9 @@ export default function Notifications() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Bildirishnomalar</h1>
+        <h1 className="gradient-text text-2xl font-extrabold">Bildirishnomalar</h1>
         {notifications.some((n) => !n.is_read) && (
-          <button onClick={markAllRead} className="text-sm text-purple-600 hover:underline dark:text-purple-400">
+          <button onClick={markAllRead} className="text-sm text-violet-600 hover:underline dark:text-violet-400">
             Barchasini o'qilgan deb belgilash
           </button>
         )}
@@ -53,8 +54,8 @@ export default function Notifications() {
             onClick={() => !n.is_read && markRead(n.id)}
             className={
               n.is_read
-                ? "cursor-default rounded-lg border border-gray-200 p-3 text-sm text-gray-600 dark:border-gray-700 dark:text-gray-400"
-                : "cursor-pointer rounded-lg border border-purple-300 bg-purple-50 p-3 text-sm text-gray-800 dark:border-purple-700 dark:bg-purple-950 dark:text-gray-200"
+                ? "glass-card cursor-default p-3 text-sm text-gray-600 dark:text-gray-400"
+                : "glass-card cursor-pointer border-violet-300 p-3 text-sm text-gray-800 dark:border-violet-500/40 dark:text-gray-200"
             }
           >
             <span className="font-medium">@{n.actor.username}</span> {VERB_TEXT[n.verb] ?? n.verb}

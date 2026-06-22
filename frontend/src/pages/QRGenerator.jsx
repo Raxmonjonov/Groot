@@ -40,20 +40,16 @@ export default function QRGenerator() {
 
   return (
     <div className="mx-auto mt-8 max-w-2xl px-4">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">QR kod generatori</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <h1 className="gradient-text mb-6 text-2xl font-extrabold">QR kod generatori</h1>
+      <form onSubmit={handleSubmit} className="glass-card flex flex-col gap-3 p-6">
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="Maqsadli URL (https://...)"
           value={targetUrl}
           onChange={(e) => setTargetUrl(e.target.value)}
           required
         />
-        <select
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
-          value={purpose}
-          onChange={(e) => setPurpose(e.target.value)}
-        >
+        <select className="input-field" value={purpose} onChange={(e) => setPurpose(e.target.value)}>
           {PURPOSES.map((p) => (
             <option key={p.value} value={p.value}>
               {p.label}
@@ -61,24 +57,20 @@ export default function QRGenerator() {
           ))}
         </select>
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="Yorliq (ixtiyoriy)"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-lg bg-purple-600 px-3 py-2 font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-        >
+        {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
+        <button type="submit" disabled={submitting} className="btn-primary">
           {submitting ? "Yaratilmoqda..." : "QR kod yaratish"}
         </button>
       </form>
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
         {codes.map((code) => (
-          <div key={code.id} className="rounded-xl border border-gray-200 p-3 text-center dark:border-gray-700">
+          <div key={code.id} className="glass-card p-3 text-center">
             <img src={code.generated_image} alt={code.label || code.target_url} className="mx-auto w-full" />
             <p className="mt-2 truncate text-xs text-gray-600 dark:text-gray-400">{code.label || code.target_url}</p>
           </div>

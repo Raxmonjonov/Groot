@@ -1,7 +1,13 @@
+from datetime import timedelta
+
+from django.contrib.contenttypes.models import ContentType
+from django.db.models import Case, Count, ExpressionWrapper, F, FloatField, IntegerField, OuterRef, Subquery, When
+from django.db.models.functions import Coalesce, Now, Power
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from core.models import Comment
 from core.views import CommentableMixin
 
 from .models import Post
@@ -35,9 +41,59 @@ class PostViewSet(CommentableMixin, viewsets.ModelViewSet):
         hashtag = params.get("hashtag")
         if hashtag:
             queryset = queryset.filter(hashtags__name__iexact=hashtag.lstrip("#").lower())
-        if params.get("following") == "true" and self.request.user.is_authenticated:
+        following = params.get("following") == "true" and self.request.user.is_authenticated
+        if following:
             queryset = queryset.filter(owner__in=self.request.user.following.all())
+
+        if not username and not search and not hashtag:
+            queryset = self._rank_by_relevance(queryset)
         return queryset.distinct()
+
+    def _rank_by_relevance(self, queryset):
+        """Ranks posts like a typical social feed: engagement (likes/comments/reposts),
+        weighted toward people the viewer follows, decaying with the post's age -
+        not a strict reverse-chronological timeline."""
+        post_ct = ContentType.objects.get_for_model(Post)
+        comment_counts = (
+            Comment.objects.filter(content_type=post_ct, object_id=OuterRef("pk"))
+            .values("object_id")
+            .annotate(total=Count("id"))
+            .values("total")
+        )
+
+        following_ids = []
+        user = self.request.user
+        if user.is_authenticated:
+            following_ids = list(user.following.values_list("id", flat=True))
+
+        queryset = queryset.annotate(
+            like_total=Count("likes", distinct=True),
+            repost_total=Count("reposts", distinct=True),
+            comment_total=Coalesce(Subquery(comment_counts, output_field=IntegerField()), 0),
+            age_hours=ExpressionWrapper(
+                (Now() - F("created_at")) / timedelta(hours=1),
+                output_field=FloatField(),
+            ),
+        )
+
+        affinity_boost = 2.0 if following_ids else 1.0
+        queryset = queryset.annotate(
+            engagement=ExpressionWrapper(
+                F("like_total") * 1.0 + F("comment_total") * 2.0 + F("repost_total") * 1.5,
+                output_field=FloatField(),
+            ),
+        ).annotate(
+            relevance=ExpressionWrapper(
+                Case(
+                    When(owner_id__in=following_ids, then=F("engagement") * affinity_boost),
+                    default=F("engagement"),
+                    output_field=FloatField(),
+                )
+                / Power(F("age_hours") + 2, 1.5),
+                output_field=FloatField(),
+            )
+        )
+        return queryset.order_by("-relevance", "-created_at")
 
     def get_serializer_context(self):
         return {"request": self.request}

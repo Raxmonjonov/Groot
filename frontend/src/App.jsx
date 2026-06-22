@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -17,15 +16,8 @@ import Messages from "./pages/Messages";
 import MessageThread from "./pages/MessageThread";
 
 export default function App() {
-  useEffect(() => {
-    const stored = localStorage.getItem("groot_theme");
-    if (stored === "dark") {
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="bg-groot min-h-screen text-gray-900 dark:text-gray-100">
       <Navbar />
       <Routes>
         <Route path="/" element={<Feed />} />

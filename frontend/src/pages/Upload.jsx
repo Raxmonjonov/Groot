@@ -42,33 +42,30 @@ export default function Upload() {
 
   return (
     <div className="mx-auto mt-10 max-w-md px-4">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">Media yuklash</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <h1 className="gradient-text mb-6 text-2xl font-extrabold">Media yuklash</h1>
+      <form onSubmit={handleSubmit} className="glass-card flex flex-col gap-3 p-6">
         <input
           type="file"
           accept="image/*,video/*"
           onChange={(e) => setFile(e.target.files[0])}
           required
+          className="text-sm text-gray-600 dark:text-gray-300"
         />
         <textarea
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="Tavsif (caption)"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           rows={3}
         />
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="hashtaglar (masalan: ijod, fashion)"
           value={hashtags}
           onChange={(e) => setHashtags(e.target.value)}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-lg bg-purple-600 px-3 py-2 font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-        >
+        {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
+        <button type="submit" disabled={submitting} className="btn-primary">
           {submitting ? "Yuklanmoqda..." : "Yuklash"}
         </button>
       </form>

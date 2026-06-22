@@ -51,10 +51,14 @@ export default function Profile() {
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
           {profile.avatar && (
-            <img src={profile.avatar} alt={profile.username} className="h-16 w-16 rounded-full object-cover" />
+            <img
+              src={profile.avatar}
+              alt={profile.username}
+              className="h-16 w-16 rounded-full border border-white/10 object-cover"
+            />
           )}
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">@{profile.username}</h1>
+            <h1 className="gradient-text text-xl font-extrabold">@{profile.username}</h1>
             {profile.bio && <p className="text-sm text-gray-600 dark:text-gray-400">{profile.bio}</p>}
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {profile.follower_count} kuzatuvchi · {profile.following_count} kuzatilmoqda
@@ -62,10 +66,7 @@ export default function Profile() {
           </div>
         </div>
         {isOwnProfile && (
-          <Link
-            to="/profile/edit"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
-          >
+          <Link to="/profile/edit" className="btn-secondary">
             Tahrirlash
           </Link>
         )}
@@ -74,18 +75,11 @@ export default function Profile() {
             <button
               onClick={toggleFollow}
               disabled={followLoading}
-              className={
-                profile.is_following
-                  ? "rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
-                  : "rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-              }
+              className={profile.is_following ? "btn-secondary" : "btn-primary"}
             >
               {profile.is_following ? "Kuzatishni bekor qilish" : "Kuzatish"}
             </button>
-            <Link
-              to={`/messages/${profile.username}`}
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
-            >
+            <Link to={`/messages/${profile.username}`} className="btn-secondary">
               Xabar yuborish
             </Link>
           </div>

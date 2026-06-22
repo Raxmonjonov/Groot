@@ -49,19 +49,19 @@ export default function BlogEditor() {
 
   return (
     <div className="mx-auto mt-8 max-w-2xl px-4">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">
+      <h1 className="gradient-text mb-6 text-2xl font-extrabold">
         {isEditMode ? "Blog postini tahrirlash" : "Yangi blog post"}
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="Sarlavha"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
         />
         <textarea
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="Matn"
           rows={10}
           value={body}
@@ -69,17 +69,13 @@ export default function BlogEditor() {
           required
         />
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field"
           placeholder="hashtaglar (masalan: ijod, sayohat)"
           value={hashtags}
           onChange={(e) => setHashtags(e.target.value)}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-lg bg-purple-600 px-3 py-2 font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-        >
+        {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
+        <button type="submit" disabled={submitting} className="btn-primary">
           {submitting ? "Saqlanmoqda..." : isEditMode ? "Saqlash" : "Nashr qilish"}
         </button>
       </form>

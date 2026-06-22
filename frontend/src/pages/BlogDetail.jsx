@@ -32,13 +32,13 @@ export default function BlogDetail() {
   return (
     <article className="mx-auto max-w-2xl px-4 py-8">
       <div className="flex items-start justify-between">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{post.title}</h1>
+        <h1 className="gradient-text text-3xl font-extrabold">{post.title}</h1>
         {isOwner && (
           <div className="flex shrink-0 gap-2 text-sm">
-            <Link to={`/blog/${slug}/edit`} className="text-purple-600 hover:underline">
+            <Link to={`/blog/${slug}/edit`} className="text-violet-600 hover:underline dark:text-violet-400">
               Tahrirlash
             </Link>
-            <button onClick={handleDelete} className="text-red-600 hover:underline">
+            <button onClick={handleDelete} className="text-red-500 hover:underline dark:text-red-400">
               O'chirish
             </button>
           </div>
@@ -51,7 +51,7 @@ export default function BlogDetail() {
       <p className="mt-6 whitespace-pre-line text-gray-800 dark:text-gray-200">{post.body}</p>
       <div className="mt-6 flex flex-wrap gap-2">
         {post.hashtags.map((tag) => (
-          <span key={tag.id} className="text-sm text-purple-600">
+          <span key={tag.id} className="text-sm text-violet-600 dark:text-violet-400">
             #{tag.name}
           </span>
         ))}

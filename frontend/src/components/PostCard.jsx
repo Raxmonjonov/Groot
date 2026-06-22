@@ -69,7 +69,7 @@ export default function PostCard({ post, onDelete }) {
   }
 
   return (
-    <div className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <div className="glass-card mb-4 break-inside-avoid overflow-hidden">
       {isRepost && (
         <p className="px-3 pt-2 text-xs text-gray-500 dark:text-gray-400">
           🔁 @{post.owner.username} reposted
@@ -84,29 +84,22 @@ export default function PostCard({ post, onDelete }) {
         {editing ? (
           <div className="flex flex-col gap-2">
             <textarea
-              className="rounded-lg border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+              className="input-field text-sm"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               rows={2}
             />
             <input
-              className="rounded-lg border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+              className="input-field text-sm"
               value={hashtags}
               onChange={(e) => setHashtags(e.target.value)}
               placeholder="hashtaglar"
             />
             <div className="flex gap-2">
-              <button
-                onClick={handleSaveEdit}
-                disabled={saving}
-                className="rounded-lg bg-purple-600 px-2 py-1 text-xs font-medium text-white disabled:opacity-50"
-              >
+              <button onClick={handleSaveEdit} disabled={saving} className="btn-primary px-2 py-1 text-xs">
                 Saqlash
               </button>
-              <button
-                onClick={() => setEditing(false)}
-                className="rounded-lg border border-gray-300 px-2 py-1 text-xs text-gray-700 dark:border-gray-600 dark:text-gray-300"
-              >
+              <button onClick={() => setEditing(false)} className="btn-secondary px-2 py-1 text-xs">
                 Bekor qilish
               </button>
             </div>
@@ -116,7 +109,7 @@ export default function PostCard({ post, onDelete }) {
             <p className="text-sm text-gray-800 dark:text-gray-200">{savedCaption}</p>
             <div className="mt-2 flex flex-wrap gap-1">
               {savedHashtags.map((tag) => (
-                <span key={tag.id} className="text-xs text-purple-600">
+                <span key={tag.id} className="text-xs text-violet-600 dark:text-violet-400">
                   #{tag.name}
                 </span>
               ))}
@@ -128,14 +121,12 @@ export default function PostCard({ post, onDelete }) {
           <span>@{displayPost.owner.username}</span>
           <div className="flex items-center gap-3">
             {isOwner && !isRepost && !editing && (
-              <>
-                <button onClick={() => setEditing(true)} className="text-gray-400 hover:text-purple-600 dark:hover:text-purple-400">
-                  Tahrirlash
-                </button>
-              </>
+              <button onClick={() => setEditing(true)} className="text-gray-400 hover:text-violet-600 dark:hover:text-violet-400">
+                Tahrirlash
+              </button>
             )}
             {isOwner && (
-              <button onClick={handleDelete} className="text-gray-400 hover:text-red-600 dark:hover:text-red-400">
+              <button onClick={handleDelete} className="text-gray-400 hover:text-red-500 dark:hover:text-red-400">
                 O'chirish
               </button>
             )}
@@ -143,15 +134,15 @@ export default function PostCard({ post, onDelete }) {
               <button
                 onClick={handleRepost}
                 disabled={reposting || reposted}
-                className={reposted ? "text-purple-600" : "text-gray-400 hover:text-purple-600 dark:hover:text-purple-400"}
+                className={reposted ? "text-violet-600 dark:text-violet-400" : "text-gray-400 hover:text-violet-600 dark:hover:text-violet-400"}
               >
                 🔁 {reposted ? "Repost qilindi" : "Repost"}
               </button>
             )}
-            <button onClick={() => setShowComments((v) => !v)} className="text-gray-400 hover:text-purple-600 dark:hover:text-purple-400">
+            <button onClick={() => setShowComments((v) => !v)} className="text-gray-400 hover:text-violet-600 dark:hover:text-violet-400">
               Izohlar
             </button>
-            <button onClick={toggleLike} className={isLiked ? "text-pink-600" : "text-gray-400"}>
+            <button onClick={toggleLike} className={isLiked ? "text-pink-500" : "text-gray-400"}>
               ♥ {likeCount}
             </button>
           </div>

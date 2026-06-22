@@ -37,7 +37,7 @@ export default function MessageThread() {
 
   return (
     <div className="mx-auto flex h-[calc(100vh-64px)] max-w-2xl flex-col px-4 py-6">
-      <h1 className="mb-4 text-xl font-bold text-gray-900 dark:text-gray-100">@{username}</h1>
+      <h1 className="gradient-text mb-4 text-xl font-extrabold">@{username}</h1>
 
       <div className="flex-1 overflow-y-auto">
         {!messages.length && <p className="text-gray-500 dark:text-gray-400">Hozircha xabar yo'q.</p>}
@@ -49,8 +49,8 @@ export default function MessageThread() {
                 <span
                   className={
                     isMine
-                      ? "max-w-xs rounded-lg bg-purple-600 px-3 py-2 text-sm text-white"
-                      : "max-w-xs rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200"
+                      ? "max-w-xs rounded-2xl bg-gradient-to-r from-violet-500 to-blue-500 px-3 py-2 text-sm text-white"
+                      : "glass-card max-w-xs px-3 py-2 text-sm text-gray-800 dark:text-gray-200"
                   }
                 >
                   {m.body}
@@ -63,16 +63,12 @@ export default function MessageThread() {
 
       <form onSubmit={handleSubmit} className="mt-4 flex gap-2">
         <input
-          className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+          className="input-field flex-1 text-sm"
           placeholder="Xabar yozing..."
           value={body}
           onChange={(e) => setBody(e.target.value)}
         />
-        <button
-          type="submit"
-          disabled={sending}
-          className="rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-        >
+        <button type="submit" disabled={sending} className="btn-primary">
           Yuborish
         </button>
       </form>

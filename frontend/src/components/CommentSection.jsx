@@ -33,7 +33,7 @@ export default function CommentSection({ endpoint }) {
   }
 
   return (
-    <div className="mt-3 border-t border-gray-100 pt-3 dark:border-gray-700">
+    <div className="mt-3 border-t border-black/5 pt-3 dark:border-white/10">
       {loading && <p className="text-xs text-gray-400">Yuklanmoqda...</p>}
       {!loading && !comments.length && (
         <p className="text-xs text-gray-400">Hozircha izohlar yo'q.</p>
@@ -50,16 +50,12 @@ export default function CommentSection({ endpoint }) {
       {user && (
         <form onSubmit={handleSubmit} className="mt-2 flex gap-2">
           <input
-            className="flex-1 rounded-lg border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
+            className="input-field flex-1 py-1 text-sm"
             placeholder="Izoh qoldiring..."
             value={body}
             onChange={(e) => setBody(e.target.value)}
           />
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded-lg bg-purple-600 px-3 py-1 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
-          >
+          <button type="submit" disabled={submitting} className="btn-primary px-3 py-1 text-sm">
             Yuborish
           </button>
         </form>
