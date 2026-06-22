@@ -1,0 +1,57 @@
+databases:
+  - name: groot-db
+    plan: free
+    databaseName: groot
+    user: groot
+
+services:
+  - type: web
+    name: groot-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate"
+    startCommand: "gunicorn groot.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://groot-frontend.onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://groot-frontend.onrender.com,https://groot-backend.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: groot-db
+          property: connectionString
+      - key: USE_S3
+        value: "False"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+
+  - type: web
+    name: groot-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: "https://groot-backend.onrender.com/api"
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

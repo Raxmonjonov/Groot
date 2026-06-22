@@ -72,3 +72,19 @@ Groot/
 - Haqiqiy AWS S3 va Google OAuth kalitlari hali sozlanmagan (`.env` fayllarida placeholder)
 - Flutter mobil ilova hali yaratilmagan
 - Testlar (pytest/Jest) hali yozilmagan
+
+## Render'ga deploy qilish
+
+Repo ildizidagi `render.yaml` orqali backend (Web Service), Postgres (Free tier) va frontend (Static Site) bittada deploy qilinadi.
+
+1. https://render.com — GitHub orqali ro'yxatdan o'ting.
+2. Dashboard'da **New +** → **Blueprint** → shu GitHub repo'ni (`Raxmonjonov/Groot`) tanlang. Render `render.yaml`ni avtomatik topadi.
+3. **Apply** bosing — `groot-db`, `groot-backend`, `groot-frontend` resurslari yaratiladi.
+4. `groot-backend` xizmatida quyidagi maxfiy env o'zgaruvchilarni qo'lda to'ldiring (Dashboard → Environment):
+   - `GOOGLE_OAUTH_CLIENT_ID` (ixtiyoriy — bo'sh bo'lsa shu endpoint ishlamaydi)
+   - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_STORAGE_BUCKET_NAME` (agar `USE_S3=True` qilsangiz)
+5. `groot-frontend` xizmatida `VITE_GOOGLE_CLIENT_ID`ni xohlasangiz to'ldiring.
+
+**Muhim eslatma — media fayllar:** `USE_S3=False` bo'lsa, yuklangan rasm/videolar Render'ning vaqtinchalik disk fazosida saqlanadi va har bir qayta deploy/restart'da **yo'qoladi**. Productionda doimiy saqlash uchun AWS S3'ni yoqing (`USE_S3=True` + `AWS_*` o'zgaruvchilari) yoki Render Disk (pullik) qo'shing.
+
+Xizmat nomlarini (`groot-backend`, `groot-frontend`) o'zgartirsangiz, `render.yaml` ichidagi `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` va `VITE_API_BASE_URL` qiymatlarini ham mos ravishda yangilang — bu URL'lar Render xizmat nomidan kelib chiqib qo'lda yozilgan (`https://<xizmat-nomi>.onrender.com`).

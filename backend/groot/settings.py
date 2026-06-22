@@ -12,6 +12,12 @@ SECRET_KEY = env("SECRET_KEY", default="dev-insecure-secret-key")
 DEBUG = env.bool("DEBUG", default=True)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
+RENDER_EXTERNAL_HOSTNAME = env("RENDER_EXTERNAL_HOSTNAME", default="")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -63,8 +69,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "groot.wsgi.application"
 
+DATABASE_URL = env("DATABASE_URL", default="")
 DB_NAME = env("DB_NAME", default="")
-if DB_NAME:
+if DATABASE_URL:
+    DATABASES = {"default": env.db("DATABASE_URL")}
+elif DB_NAME:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -100,6 +109,12 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STATICFILES_STORAGE_BACKEND = (
+    "django.contrib.staticfiles.storage.StaticFilesStorage"
+    if DEBUG
+    else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+)
+
 USE_S3 = env.bool("USE_S3", default=False)
 
 if USE_S3:
@@ -112,7 +127,7 @@ if USE_S3:
     AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com"
     STORAGES = {
         "default": {"BACKEND": "storages.backends.s3.S3Storage"},
-        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+        "staticfiles": {"BACKEND": STATICFILES_STORAGE_BACKEND},
     }
     MEDIA_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/"
 else:
@@ -120,7 +135,7 @@ else:
     MEDIA_ROOT = BASE_DIR / "media"
     STORAGES = {
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+        "staticfiles": {"BACKEND": STATICFILES_STORAGE_BACKEND},
     }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
