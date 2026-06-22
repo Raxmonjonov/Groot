@@ -1,0 +1,52 @@
+import { Route, Routes } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Feed from "./pages/Feed";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Upload from "./pages/Upload";
+import BlogList from "./pages/BlogList";
+import BlogDetail from "./pages/BlogDetail";
+import BlogEditor from "./pages/BlogEditor";
+import QRGenerator from "./pages/QRGenerator";
+import Profile from "./pages/Profile";
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Feed />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/blog" element={<BlogList />} />
+        <Route
+          path="/blog/new"
+          element={
+            <ProtectedRoute>
+              <BlogEditor />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route
+          path="/upload"
+          element={
+            <ProtectedRoute>
+              <Upload />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/qr-generator"
+          element={
+            <ProtectedRoute>
+              <QRGenerator />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/profile/:username" element={<Profile />} />
+      </Routes>
+    </div>
+  );
+}
