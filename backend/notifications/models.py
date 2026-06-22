@@ -8,7 +8,8 @@ class Notification(models.Model):
     LIKE = "like"
     COMMENT = "comment"
     FOLLOW = "follow"
-    VERB_CHOICES = [(LIKE, "Like"), (COMMENT, "Comment"), (FOLLOW, "Follow")]
+    REPOST = "repost"
+    VERB_CHOICES = [(LIKE, "Like"), (COMMENT, "Comment"), (FOLLOW, "Follow"), (REPOST, "Repost")]
 
     recipient = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications"

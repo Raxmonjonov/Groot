@@ -13,14 +13,26 @@ class HashtagSerializer(serializers.ModelSerializer):
         fields = ["id", "name", "slug"]
 
 
+class RepostOriginSerializer(serializers.ModelSerializer):
+    owner = UserSerializer(read_only=True)
+    hashtags = HashtagSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Post
+        fields = ["id", "owner", "media_file", "media_type", "caption", "hashtags", "created_at"]
+
+
 class PostSerializer(serializers.ModelSerializer):
     owner = UserSerializer(read_only=True)
     hashtags = HashtagSerializer(many=True, read_only=True)
     hashtags_input = serializers.ListField(
         child=serializers.CharField(), write_only=True, required=False
     )
+    media_file = serializers.FileField(required=False)
     like_count = serializers.IntegerField(source="likes.count", read_only=True)
     is_liked = serializers.SerializerMethodField()
+    repost_of = RepostOriginSerializer(read_only=True)
+    repost_count = serializers.IntegerField(source="reposts.count", read_only=True)
 
     class Meta:
         model = Post
@@ -34,6 +46,8 @@ class PostSerializer(serializers.ModelSerializer):
             "hashtags_input",
             "like_count",
             "is_liked",
+            "repost_of",
+            "repost_count",
             "created_at",
         ]
         read_only_fields = ["id", "owner", "created_at"]

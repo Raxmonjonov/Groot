@@ -55,3 +55,17 @@ class PostViewSet(CommentableMixin, viewsets.ModelViewSet):
 
             notify(post.owner, request.user, "like", target=post)
         return Response({"liked": liked, "like_count": post.likes.count()})
+
+    @action(detail=True, methods=["post"], permission_classes=[permissions.IsAuthenticated])
+    def repost(self, request, pk=None):
+        post = self.get_object()
+        original = post.repost_of or post
+
+        repost = Post.objects.create(owner=request.user, repost_of=original, media_type=original.media_type)
+
+        from notifications.utils import notify
+
+        notify(original.owner, request.user, "repost", target=original)
+
+        serializer = self.get_serializer(repost)
+        return Response(serializer.data, status=201)

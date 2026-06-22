@@ -5,15 +5,20 @@ import CommentSection from "./CommentSection";
 
 export default function PostCard({ post, onDelete }) {
   const { user } = useAuth();
+  const isRepost = Boolean(post.repost_of);
+  const displayPost = post.repost_of ?? post;
+
   const [likeCount, setLikeCount] = useState(post.like_count);
   const [isLiked, setIsLiked] = useState(post.is_liked);
   const [showComments, setShowComments] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [caption, setCaption] = useState(post.caption);
-  const [hashtags, setHashtags] = useState(post.hashtags.map((t) => t.name).join(", "));
-  const [savedCaption, setSavedCaption] = useState(post.caption);
-  const [savedHashtags, setSavedHashtags] = useState(post.hashtags);
+  const [caption, setCaption] = useState(displayPost.caption);
+  const [hashtags, setHashtags] = useState(displayPost.hashtags.map((t) => t.name).join(", "));
+  const [savedCaption, setSavedCaption] = useState(displayPost.caption);
+  const [savedHashtags, setSavedHashtags] = useState(displayPost.hashtags);
   const [saving, setSaving] = useState(false);
+  const [reposted, setReposted] = useState(false);
+  const [reposting, setReposting] = useState(false);
 
   const isOwner = user && user.username === post.owner.username;
 
@@ -53,12 +58,27 @@ export default function PostCard({ post, onDelete }) {
     onDelete?.(post.id);
   }
 
+  async function handleRepost() {
+    setReposting(true);
+    try {
+      await apiClient.post(`/posts/${post.id}/repost/`);
+      setReposted(true);
+    } finally {
+      setReposting(false);
+    }
+  }
+
   return (
     <div className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-      {post.media_type === "video" ? (
-        <video src={post.media_file} controls className="w-full" />
+      {isRepost && (
+        <p className="px-3 pt-2 text-xs text-gray-500 dark:text-gray-400">
+          🔁 @{post.owner.username} reposted
+        </p>
+      )}
+      {displayPost.media_type === "video" ? (
+        <video src={displayPost.media_file} controls className="w-full" />
       ) : (
-        <img src={post.media_file} alt={savedCaption} className="w-full" />
+        <img src={displayPost.media_file} alt={savedCaption} className="w-full" />
       )}
       <div className="p-3">
         {editing ? (
@@ -105,17 +125,28 @@ export default function PostCard({ post, onDelete }) {
         )}
 
         <div className="mt-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-          <span>@{post.owner.username}</span>
+          <span>@{displayPost.owner.username}</span>
           <div className="flex items-center gap-3">
-            {isOwner && !editing && (
+            {isOwner && !isRepost && !editing && (
               <>
                 <button onClick={() => setEditing(true)} className="text-gray-400 hover:text-purple-600 dark:hover:text-purple-400">
                   Tahrirlash
                 </button>
-                <button onClick={handleDelete} className="text-gray-400 hover:text-red-600 dark:hover:text-red-400">
-                  O'chirish
-                </button>
               </>
+            )}
+            {isOwner && (
+              <button onClick={handleDelete} className="text-gray-400 hover:text-red-600 dark:hover:text-red-400">
+                O'chirish
+              </button>
+            )}
+            {!isRepost && (
+              <button
+                onClick={handleRepost}
+                disabled={reposting || reposted}
+                className={reposted ? "text-purple-600" : "text-gray-400 hover:text-purple-600 dark:hover:text-purple-400"}
+              >
+                🔁 {reposted ? "Repost qilindi" : "Repost"}
+              </button>
             )}
             <button onClick={() => setShowComments((v) => !v)} className="text-gray-400 hover:text-purple-600 dark:hover:text-purple-400">
               Izohlar

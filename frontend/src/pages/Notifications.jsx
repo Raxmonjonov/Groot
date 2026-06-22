@@ -5,6 +5,7 @@ const VERB_TEXT = {
   like: "postingizni yoqtirdi",
   comment: "postingizga izoh qoldirdi",
   follow: "sizni kuzatishni boshladi",
+  repost: "postingizni repost qildi",
 };
 
 export default function Notifications() {
