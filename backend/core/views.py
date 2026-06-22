@@ -21,6 +21,13 @@ class CommentableMixin:
             serializer = CommentSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             serializer.save(author=request.user, content_type=content_type, object_id=obj.pk)
+
+            owner = getattr(obj, "owner", None) or getattr(obj, "author", None)
+            if owner is not None:
+                from notifications.utils import notify
+
+                notify(owner, request.user, "comment", target=obj)
+
             return Response(serializer.data, status=201)
 
         queryset = Comment.objects.filter(content_type=content_type, object_id=obj.pk).select_related("author")

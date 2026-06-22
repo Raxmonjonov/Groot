@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -11,10 +12,18 @@ import BlogEditor from "./pages/BlogEditor";
 import QRGenerator from "./pages/QRGenerator";
 import Profile from "./pages/Profile";
 import ProfileEdit from "./pages/ProfileEdit";
+import Notifications from "./pages/Notifications";
 
 export default function App() {
+  useEffect(() => {
+    const stored = localStorage.getItem("groot_theme");
+    if (stored === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
       <Routes>
         <Route path="/" element={<Feed />} />
@@ -30,6 +39,14 @@ export default function App() {
           }
         />
         <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route
+          path="/blog/:slug/edit"
+          element={
+            <ProtectedRoute>
+              <BlogEditor />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/upload"
           element={
@@ -55,6 +72,14 @@ export default function App() {
           }
         />
         <Route path="/profile/:username" element={<Profile />} />
+        <Route
+          path="/notifications"
+          element={
+            <ProtectedRoute>
+              <Notifications />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );

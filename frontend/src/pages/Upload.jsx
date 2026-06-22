@@ -42,7 +42,7 @@ export default function Upload() {
 
   return (
     <div className="mx-auto mt-10 max-w-md px-4">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Media yuklash</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">Media yuklash</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <input
           type="file"
@@ -51,14 +51,14 @@ export default function Upload() {
           required
         />
         <textarea
-          className="rounded-lg border border-gray-300 px-3 py-2"
+          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           placeholder="Tavsif (caption)"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           rows={3}
         />
         <input
-          className="rounded-lg border border-gray-300 px-3 py-2"
+          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           placeholder="hashtaglar (masalan: ijod, fashion)"
           value={hashtags}
           onChange={(e) => setHashtags(e.target.value)}

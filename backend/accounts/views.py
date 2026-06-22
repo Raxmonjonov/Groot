@@ -77,3 +77,24 @@ class PublicProfileView(generics.RetrieveAPIView):
     serializer_class = UserSerializer
     permission_classes = [permissions.AllowAny]
     lookup_field = "username"
+
+
+class FollowToggleView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, username):
+        target = generics.get_object_or_404(User, username=username)
+        if target.id == request.user.id:
+            return Response({"detail": "O'zingizni kuzata olmaysiz."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if request.user.following.filter(id=target.id).exists():
+            request.user.following.remove(target)
+            following = False
+        else:
+            request.user.following.add(target)
+            following = True
+            from notifications.utils import notify
+
+            notify(target, request.user, "follow")
+
+        return Response({"following": following, "follower_count": target.followers.count()})

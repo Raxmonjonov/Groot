@@ -33,7 +33,7 @@ export default function CommentSection({ endpoint }) {
   }
 
   return (
-    <div className="mt-3 border-t border-gray-100 pt-3">
+    <div className="mt-3 border-t border-gray-100 pt-3 dark:border-gray-700">
       {loading && <p className="text-xs text-gray-400">Yuklanmoqda...</p>}
       {!loading && !comments.length && (
         <p className="text-xs text-gray-400">Hozircha izohlar yo'q.</p>
@@ -41,8 +41,8 @@ export default function CommentSection({ endpoint }) {
       <ul className="flex flex-col gap-2">
         {comments.map((comment) => (
           <li key={comment.id} className="text-sm">
-            <span className="font-medium text-gray-800">@{comment.author.username}</span>{" "}
-            <span className="text-gray-600">{comment.body}</span>
+            <span className="font-medium text-gray-800 dark:text-gray-200">@{comment.author.username}</span>{" "}
+            <span className="text-gray-600 dark:text-gray-400">{comment.body}</span>
           </li>
         ))}
       </ul>
@@ -50,7 +50,7 @@ export default function CommentSection({ endpoint }) {
       {user && (
         <form onSubmit={handleSubmit} className="mt-2 flex gap-2">
           <input
-            className="flex-1 rounded-lg border border-gray-300 px-2 py-1 text-sm"
+            className="flex-1 rounded-lg border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100"
             placeholder="Izoh qoldiring..."
             value={body}
             onChange={(e) => setBody(e.target.value)}

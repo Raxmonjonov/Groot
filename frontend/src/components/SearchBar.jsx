@@ -12,13 +12,13 @@ export default function SearchBar({ onSearch, placeholder = "Qidirish..." }) {
   return (
     <form onSubmit={handleSubmit} className="mb-4 flex flex-wrap gap-2">
       <input
-        className="flex-1 min-w-[160px] rounded-lg border border-gray-300 px-3 py-2 text-sm"
+        className="flex-1 min-w-[160px] rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
         placeholder={placeholder}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
       <input
-        className="w-40 rounded-lg border border-gray-300 px-3 py-2 text-sm"
+        className="w-40 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
         placeholder="#hashtag"
         value={hashtag}
         onChange={(e) => setHashtag(e.target.value)}

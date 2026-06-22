@@ -35,6 +35,8 @@ class PostViewSet(CommentableMixin, viewsets.ModelViewSet):
         hashtag = params.get("hashtag")
         if hashtag:
             queryset = queryset.filter(hashtags__name__iexact=hashtag.lstrip("#").lower())
+        if params.get("following") == "true" and self.request.user.is_authenticated:
+            queryset = queryset.filter(owner__in=self.request.user.following.all())
         return queryset.distinct()
 
     def get_serializer_context(self):
@@ -49,4 +51,7 @@ class PostViewSet(CommentableMixin, viewsets.ModelViewSet):
         else:
             post.likes.add(request.user)
             liked = True
+            from notifications.utils import notify
+
+            notify(post.owner, request.user, "like", target=post)
         return Response({"liked": liked, "like_count": post.likes.count()})

@@ -31,9 +31,9 @@ export default function ProfileEdit() {
 
   return (
     <div className="mx-auto mt-10 max-w-md px-4">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Profilni tahrirlash</h1>
+      <h1 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">Profilni tahrirlash</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <label className="text-sm text-gray-600">
+        <label className="text-sm text-gray-600 dark:text-gray-400">
           Avatar
           <input
             type="file"
@@ -43,7 +43,7 @@ export default function ProfileEdit() {
           />
         </label>
         <textarea
-          className="rounded-lg border border-gray-300 px-3 py-2"
+          className="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
           placeholder="Bio"
           rows={3}
           value={bio}

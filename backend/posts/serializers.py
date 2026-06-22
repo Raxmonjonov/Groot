@@ -50,3 +50,10 @@ class PostSerializer(serializers.ModelSerializer):
         post = Post.objects.create(**validated_data)
         post.hashtags.set(get_or_create_hashtags(tags))
         return post
+
+    def update(self, instance, validated_data):
+        tags = validated_data.pop("hashtags_input", None)
+        instance = super().update(instance, validated_data)
+        if tags is not None:
+            instance.hashtags.set(get_or_create_hashtags(tags))
+        return instance

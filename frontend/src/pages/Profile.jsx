@@ -10,8 +10,9 @@ export default function Profile() {
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [followLoading, setFollowLoading] = useState(false);
 
-  useEffect(() => {
+  function loadProfile() {
     setLoading(true);
     Promise.all([
       apiClient.get(`/auth/users/${username}/`),
@@ -22,10 +23,26 @@ export default function Profile() {
         setPosts(postsRes.data.results ?? postsRes.data);
       })
       .finally(() => setLoading(false));
-  }, [username]);
+  }
 
-  if (loading) return <p className="p-6 text-gray-500">Yuklanmoqda...</p>;
-  if (!profile) return <p className="p-6 text-gray-500">Foydalanuvchi topilmadi.</p>;
+  useEffect(loadProfile, [username]);
+
+  async function toggleFollow() {
+    setFollowLoading(true);
+    try {
+      const { data } = await apiClient.post(`/auth/users/${username}/follow/`);
+      setProfile((prev) => ({ ...prev, is_following: data.following, follower_count: data.follower_count }));
+    } finally {
+      setFollowLoading(false);
+    }
+  }
+
+  function handleDeletePost(postId) {
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+  }
+
+  if (loading) return <p className="p-6 text-gray-500 dark:text-gray-400">Yuklanmoqda...</p>;
+  if (!profile) return <p className="p-6 text-gray-500 dark:text-gray-400">Foydalanuvchi topilmadi.</p>;
 
   const isOwnProfile = user && user.username === profile.username;
 
@@ -37,24 +54,40 @@ export default function Profile() {
             <img src={profile.avatar} alt={profile.username} className="h-16 w-16 rounded-full object-cover" />
           )}
           <div>
-            <h1 className="text-xl font-bold text-gray-900">@{profile.username}</h1>
-            {profile.bio && <p className="text-sm text-gray-600">{profile.bio}</p>}
+            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">@{profile.username}</h1>
+            {profile.bio && <p className="text-sm text-gray-600 dark:text-gray-400">{profile.bio}</p>}
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              {profile.follower_count} kuzatuvchi · {profile.following_count} kuzatilmoqda
+            </p>
           </div>
         </div>
         {isOwnProfile && (
           <Link
             to="/profile/edit"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
           >
             Tahrirlash
           </Link>
         )}
+        {!isOwnProfile && user && (
+          <button
+            onClick={toggleFollow}
+            disabled={followLoading}
+            className={
+              profile.is_following
+                ? "rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                : "rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white hover:bg-purple-700 disabled:opacity-50"
+            }
+          >
+            {profile.is_following ? "Kuzatishni bekor qilish" : "Kuzatish"}
+          </button>
+        )}
       </div>
 
-      {!posts.length && <p className="text-gray-500">Hozircha postlar yo'q.</p>}
+      {!posts.length && <p className="text-gray-500 dark:text-gray-400">Hozircha postlar yo'q.</p>}
       <div className="columns-2 gap-4 sm:columns-3">
         {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
+          <PostCard key={post.id} post={post} onDelete={handleDeletePost} />
         ))}
       </div>
     </div>
